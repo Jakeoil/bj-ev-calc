@@ -17,62 +17,66 @@
 <button id="run-test">Run</button>
 <pre id="test-out"></pre>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
-<script>
-    const pyReady = (async () => {
-        const py = await loadPyodide();
-        // Fetch your Python file and place it into Pyodide's in-memory FS
-        const utils_src = await (await fetch("python/utils.py")).text();
-        py.FS.writeFile("utils.py", utils_src);
-        const best_move_src = await (await fetch("python/best_move.py")).text();
-        py.FS.writeFile("best_move.py", best_move_src);
-        const src = await (await fetch("python/app.py")).text();
-        py.FS.writeFile("app.py", src);
-        await py.runPythonAsync("import app"); // compile & cache the module
-        return py;
-    })();
+<script src="index.js"></script>
 
-    document.getElementById("run").onclick = async () => {
-        const out = document.getElementById("out");
-        out.textContent = "Running…";
-        try {
-            const py = await pyReady;
-            const cards = document
+<!--
+    <script>
+        const pyReady = (async () => {
+            const py = await loadPyodide();
+            // Fetch your Python file and place it into Pyodide's in-memory FS
+            const utils_src = await (await fetch("python/utils.py")).text();
+            py.FS.writeFile("utils.py", utils_src);
+            const best_move_src = await (await fetch("python/best_move.py")).text();
+            py.FS.writeFile("best_move.py", best_move_src);
+            const src = await (await fetch("python/app.py")).text();
+            py.FS.writeFile("app.py", src);
+            await py.runPythonAsync("import app"); // compile & cache the module
+            return py;
+        })();
+        
+        document.getElementById("run").onclick = async () => {
+            const out = document.getElementById("out");
+            out.textContent = "Running…";
+            try {
+                const py = await pyReady;
+                const cards = document
                 .getElementById("cards")
                 .value.split(",")
                 .map((s) => parseInt(s.trim(), 10))
                 .filter((n) => !isNaN(n));
-            const code = `
-    from utils import DECK
-    from app import evaluate_hand
-    
-    evaluate_hand(${JSON.stringify(cards)})
-    `;
-            const result = await py.runPythonAsync(code);
-            out.textContent = String(result);
-        } catch (e) {
-            out.textContent = "Error: " + (e?.message || e);
-        }
-    };
-
-    document.getElementById("run-test").onclick = async () => {
-        console.log("heah");
-        const out = document.getElementById("test-out");
-        out.textContent = "Test Running..";
-        try {
-            const py = await pyReady;
-            const player_cards = document
+                const code = `
+                from utils import DECK
+                from app import evaluate_hand
+                
+                evaluate_hand(${JSON.stringify(cards)})
+                `;
+                const result = await py.runPythonAsync(code);
+                out.textContent = String(result);
+            } catch (e) {
+                out.textContent = "Error: " + (e?.message || e);
+            }
+        };
+        
+        document.getElementById("run-test").onclick = async () => {
+            console.log("heah");
+            const out = document.getElementById("test-out");
+            out.textContent = "Test Running..";
+            try {
+                const py = await pyReady;
+                const player_cards = document
                 .getElementById("player-cards")
                 .value.split(",")
                 .map((s) => parseInt(s.trim(), 10))
                 .filter((n) => !isNaN(n));
-            const code = `
-    from app import evaluate_hand
-    evaluate_hand(${JSON.stringify(cards)})
-    `;
-            const result = await py.runPythonAsync(code);
-            out.textContent = String(result);
-        } catch (e) {
-            out.textContent = "Error: " + (e?.message || e);
-        }
-    };
-</script>
+                const code = `
+                from app import evaluate_hand
+                evaluate_hand(${JSON.stringify(cards)})
+                `;
+                const result = await py.runPythonAsync(code);
+                out.textContent = String(result);
+            } catch (e) {
+                out.textContent = "Error: " + (e?.message || e);
+            }
+        };
+    </script>
+    -->
