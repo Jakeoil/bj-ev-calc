@@ -64,3 +64,29 @@ evaluate_hand(${JSON.stringify(cards)})
     }
     console.log("Exiting onclick");
 };
+
+function submitCalc(opts) {
+    return new Promise((resolve, reject) => {
+        // wrap timeout if requested
+        let timer;
+        if (opts.timeout) {
+            timer = setTimeout(() => {
+                const err = new Error("Request timed out");
+                opts.error && opts.error(err);
+                reject(err);
+            }, opts.timeout);
+        }
+        // call your own async logic here
+        bestMove(opts.data)
+            .then((result) => {
+                if (timer) clearTimeout(timer);
+                opts.success && opts.success(result);
+                resolve(result);
+            })
+            .catch((err) => {
+                if (timer) clearTimeout(timer);
+                opts.error && opts.error(err);
+                reject(err);
+            });
+    });
+}
