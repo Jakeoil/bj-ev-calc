@@ -65,7 +65,16 @@ evaluate_hand(${JSON.stringify(cards)})
     console.log("Exiting onclick");
 };
 
+function best_move(opts) {
+    const code = `
+    from utils import DECK
+    from app import evaluate_hand
+    best_move_json(opts.data)})
+`;
+}
+
 function submitCalc(opts) {
+    console.log("submitCalc");
     return new Promise((resolve, reject) => {
         // wrap timeout if requested
         let timer;
