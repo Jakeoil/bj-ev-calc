@@ -32,7 +32,7 @@ const pyReady = (async () => {
     console.log("import app");
     return py;
 })();
-
+/*
 // Hook up button click
 document.getElementById("run").onclick = async () => {
     const out = document.getElementById("out");
@@ -64,7 +64,7 @@ evaluate_hand(${JSON.stringify(cards)})
     }
     console.log("Exiting onclick");
 };
-
+*/
 function best_move(opts) {
     const code = `
     from utils import DECK
