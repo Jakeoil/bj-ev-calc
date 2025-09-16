@@ -1,6 +1,6 @@
-import best_move
 from utils import DECK
 import json
+import best_move
 from best_move import perfect_mover_cache
 
 # app.py
@@ -8,29 +8,14 @@ def evaluate_hand(cards):
     # your real logic here
     return sum(cards)
 
-def convert_hand(frontend_data):
-    print (frontend_data)
+def perfect_mover_wrapper(text):
+    print("Successful call with ", text)
+    table = {"HasSurrender":True, "Surrender":3.141, "HasStand":True,"Stand": -.432 }
+    return table
 
-def best_moves(cards, dealer_card, decks):
-    player_cards = tuple(
-        map(
-            lambda card: int(card.replace("A", "11")), 
-            cards.split(",")))
-    dealer_up_card = int(dealer_card.replace("A", "11"))
-    decks_number = decks
-    shoe = DECK * decks
-
-    print(dealer_up_card, player_cards)
-    a = best_move.perfect_mover_cache(
-        player_cards,
-        dealer_up_card,
-        cards_not_seen=shoe,
-        return_all_profits=True,
-        print_profits=True)
-    print(a)
-
-def best_moves_json(json_text):
-    json_text = '{"a":"32","b":"32","c":"32","d":"32","e":"32","f":"32","g":"32","h":"32","i":"128","j":"32","k":"0","l":"1.5","m":"1","n":"1","o":"0","p":"3","q":"1","r":"0","s":"1","t":"1","u":"2","v":"45"}'
+def perfect_mover_wrapper_shit(json_text):
+    #json_text = '{"a":"32","b":"32","c":"32","d":"32","e":"32","f":"32","g":"32","h":"32","i":"128","j":"32","k":"0","l":"1.5","m":"1","n":"1","o":"0","p":"3","q":"1","r":"0","s":"1","t":"1","u":"2","v":"45"}'
+    print(json_text)
     data = json.loads(json_text)
 
     # a..j correspond to ranks 2..11 (11 = Ace)
@@ -99,9 +84,27 @@ def best_moves_json(json_text):
         print_profits=True,
         plot_profits=True)
 
+def best_moves(cards, dealer_card, decks):
+    player_cards = tuple(
+        map(
+            lambda card: int(card.replace("A", "11")), 
+            cards.split(",")))
+    dealer_up_card = int(dealer_card.replace("A", "11"))
+    decks_number = decks
+    shoe = DECK * decks
+
+    print(dealer_up_card, player_cards)
+    a = best_move.perfect_mover_cache(
+        player_cards,
+        dealer_up_card,
+        cards_not_seen=shoe,
+        return_all_profits=True,
+        print_profits=True)
+    print(a)
+
     
 if __name__ == "__main__":
     best_moves("9,4","10",1)   
     print ("woo hoo")
-    best_moves_json('{"a":32}')
+    perfect_mover_wrapper('{"a":32}')
 

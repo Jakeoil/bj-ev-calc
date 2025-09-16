@@ -337,6 +337,15 @@ function Calculate() {
     document.getElementById("busy").style.display = "block";
     document.getElementById("btn_calc").style.display = "none";
     document.getElementById("btn_clear").style.display = "none";
+    console.log({
+        async: true,
+        data: params,
+        dataType: "json",
+        error: AjaxError,
+        success: FinishCalc,
+        timeout: 30000,
+        type: "GET",
+    });
     submitCalc({
         async: true,
         data: params,
@@ -346,7 +355,7 @@ function Calculate() {
         timeout: 30000,
         type: "GET",
     });
-    console.log("submitCalc");
+    console.log("finished submitCalc");
     /*
     $.ajax
     (
@@ -369,6 +378,7 @@ function ClearOutput() {
 }
 
 function AjaxError(jqXHR, textStatus, errorThrown) {
+    console.log("AjaxError entered with ", jqXHR);
     Busy = false;
     document.getElementById("busy").style.display = "none";
     document.getElementById("output").innerHTML =
@@ -378,6 +388,10 @@ function AjaxError(jqXHR, textStatus, errorThrown) {
 }
 
 function FinishCalc(data, textStatus, jqXHR) {
+    console.log(
+        "FinishCalc entered with ",
+        data.toJs({ dict_converter: Object })
+    );
     Busy = false;
     document.getElementById("busy").style.display = "none";
     document.getElementById("btn_calc").style.display = "block";
