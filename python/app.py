@@ -8,8 +8,49 @@ def evaluate_hand(cards):
     # your real logic here
     return sum(cards)
 
-def perfect_mover_wrapper(text):
-    print("Successful call with ", text)
+def perfect_mover_wrapper(data):
+    print("Successful call with ", data)
+
+    # u: dealer, A
+    dealer_card = data["u"]
+    print("dealer_card: ",dealer_card)
+    dealers_up_card = 11 if dealer_card == "A" else 10 if dealer_card == "T" else int(dealer_card)
+    print("dealers_up_card: ",dealers_up_card)
+    # v: player. 45,
+    cards = ""
+    cards = data["v"]
+    print("cards", cards)
+
+    # map each char to its integer value
+    player_cards = list(
+       map(lambda c: 11 if c == "A" else 10 if c == "T" else int(c), list(cards))
+    )
+    print("player_cards", player_cards)
+
+    # a..j correspond to ranks 2..11 (11 = Ace)
+    keys  = list("abcdefghij")
+    ranks = [2,3,4,5,6,7,8,9,10,11]
+    counts = []
+    deck = []
+    for k, rank in zip(keys, ranks):
+        if k in data:                         # key present
+            count = int(float(data[k]))       # coerce "1.5" → 1 if it slipped in
+            if count > 0:                     # only add if positive
+                deck.extend([rank] * count)
+                counts.extend([count])
+            else:
+                counts.extend([0])
+        else:
+            counts.extend([0])
+
+    shoe = deck  
+    deck = tuple(deck)  # make immutable if you prefer a tuple
+
+    print(deck[:])    # first 40 cards
+    print(len(deck))    # total cards    
+    
+
+
     table = {"HasSurrender":True, "Surrender":3.141, "HasStand":True,"Stand": -.432 }
     return table
 
@@ -18,6 +59,19 @@ def perfect_mover_wrapper_shit(json_text):
     print(json_text)
     data = json.loads(json_text)
 
+    # u: dealer, A
+    dealer_card = ""
+    dealers_up_card = 11
+    # v: player. 45
+    cards = ""
+    player_cards = []
+    # u: dealer, A
+    dealer_card = ""
+    dealers_up_card = 11
+    # v: player. 45
+    cards = ""
+    player_cards = []
+    # ------
     # a..j correspond to ranks 2..11 (11 = Ace)
     keys  = list("abcdefghij")
     ranks = [2,3,4,5,6,7,8,9,10,11]

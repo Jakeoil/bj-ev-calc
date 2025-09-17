@@ -144,6 +144,7 @@ perfect_mover_wrapper(params)
 
             const result = await py.runPythonAsync(code);
             console.log("result!", result);
+            console.log(result.toJs());
             return result;
         } finally {
             // Clean up the Proxy

@@ -337,15 +337,17 @@ function Calculate() {
     document.getElementById("busy").style.display = "block";
     document.getElementById("btn_calc").style.display = "none";
     document.getElementById("btn_clear").style.display = "none";
-    console.log({
-        async: true,
-        data: params,
-        dataType: "json",
-        error: AjaxError,
-        success: FinishCalc,
-        timeout: 30000,
-        type: "GET",
-    });
+    console.log(
+        JSON.stringify({
+            async: true,
+            data: params,
+            dataType: "json",
+            error: AjaxError,
+            success: FinishCalc,
+            timeout: 30000,
+            type: "GET",
+        })
+    );
     submitCalc({
         async: true,
         data: params,
@@ -390,8 +392,15 @@ function AjaxError(jqXHR, textStatus, errorThrown) {
 function FinishCalc(data, textStatus, jqXHR) {
     console.log(
         "FinishCalc entered with ",
-        data.toJs({ dict_converter: Object })
+        data.toJs({ dict_converter: Object.fromEntries })
     );
+    d = data;
+    data = data.toJs({ dict_converter: Object.fromEntries });
+    console.log("pyproxy to string", data.toString());
+    x = data.toString();
+    //console.log(x.Surrender);
+    console.log(JSON.stringify(x));
+    //console.log("parsed string", JSON.parse(data.toString()));
     Busy = false;
     document.getElementById("busy").style.display = "none";
     document.getElementById("btn_calc").style.display = "block";
