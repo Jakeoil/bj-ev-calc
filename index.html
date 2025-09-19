@@ -1,45 +1,938 @@
 <!DOCTYPE html>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>evaluate_hand · Pyodide (module)</title>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Blackjack Hand Calculater</title>
+        <link rel="shortcut icon" href="turtle-day.ico" />
+        <!-- Load Pyodide runtime -->
+        <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+        <!-- Your JS -->
+        <script src="index.js"></script>
+        <style>
+            /*
+                    *,
+                    body {
+                        -webkit-box-sizing: border-box;
+                        box-sizing: border-box;
+                    }
 
-<input id="cards" value="10,11,5" />
-<button id="run">Run</button>
-<pre id="out">…</pre>
+                    body {
+                        background: #fff;
+                        font-family: Inter, sans-serif;
+                        font-size: 15px;
+                        line-height: 23px;
+                        margin: 0;
+                    }
 
-<label for="dealer-card">Dealer Card:</label>
-<input id="dealer-card" value="8" /><br />
+                    .container {
+                        margin-left: auto;
+                        margin-right: auto;
+                        padding-left: 7.5px;
+                        padding-right: 7.5px;
+                        width: 100%;
+                    }
 
-<label for="player-cards">Player Cards:</label>
-<input id="player-cards" value="5,10" /><br />
-<lable for="decks">Number of decks</lable>
-<input id="decks" value="1" /><br />
-<button id="run-test">Run</button>
-<pre id="test-out"></pre>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
-<script src="index.js"></script>
-<!--
- <script>
-        document.getElementById("run-test").onclick = async () => {
-            console.log("heah");
-            const out = document.getElementById("test-out");
-            out.textContent = "Test Running..";
-            try {
-                const py = await pyReady;
-                const player_cards = document
-                .getElementById("player-cards")
-                .value.split(",")
-                .map((s) => parseInt(s.trim(), 10))
-                .filter((n) => !isNaN(n));
-                const code = `
-                from app import evaluate_hand
-                evaluate_hand(${JSON.stringify(cards)})
-                `;
-                const result = await py.runPythonAsync(code);
-                out.textContent = String(result);
-            } catch (e) {
-                out.textContent = "Error: " + (e?.message || e);
-            }
-        };
-    </script>
-    -->
+                    @media (min-width: 600px) {
+                        .container {
+                            max-width: 700px;
+                        }
+                    }
+
+                    @media (min-width: 768px) {
+                        .container {
+                            max-width: 810px;
+                        }
+                    }
+                    .container {
+                        position: relative;
+                    }
+
+                    .row {
+                        display: -webkit-box;
+                        display: -webkit-flex;
+                        display: -ms-flexbox;
+                        display: flex;
+                        -webkit-flex-wrap: wrap;
+                        -ms-flex-wrap: wrap;
+                        flex-wrap: wrap;
+                        margin-left: -7.5px;
+                        margin-right: -7.5px;
+                    }
+
+                    a,
+                    abbr,
+                    acronym,
+                    address,
+                    applet,
+                    article,
+                    aside,
+                    audio,
+                    b,
+                    big,
+                    blockquote,
+                    body,
+                    canvas,
+                    caption,
+                    center,
+                    cite,
+                    code,
+                    dd,
+                    del,
+                    details,
+                    dfn,
+                    div,
+                    dl,
+                    dt,
+                    em,
+                    embed,
+                    fieldset,
+                    figcaption,
+                    figure,
+                    footer,
+                    form,
+                    h1,
+                    h2,
+                    h3,
+                    h4,
+                    h5,
+                    h6,
+                    header,
+                    hgroup,
+                    html,
+                    i,
+                    iframe,
+                    img,
+                    ins,
+                    kbd,
+                    label,
+                    legend,
+                    li,
+                    mark,
+                    menu,
+                    nav,
+                    object,
+                    ol,
+                    output,
+                    p,
+                    pre,
+                    q,
+                    ruby,
+                    s,
+                    samp,
+                    section,
+                    small,
+                    span,
+                    strike,
+                    strong,
+                    sub,
+                    summary,
+                    sup,
+                    table,
+                    tbody,
+                    td,
+                    tfoot,
+                    th,
+                    thead,
+                    time,
+                    tr,
+                    tt,
+                    u,
+                    ul,
+                    var,
+                    video {
+                        font: inherit;
+                        margin: 0;
+                        padding: 0;
+                    }
+            */
+        </style>
+        <script
+            src="https://kit.fontawesome.com/843346a830.js"
+            crossorigin="anonymous"
+            async
+            defer
+        ></script>
+    </head>
+    <body>
+        <main>
+            <div class="container article">
+                <div class="row">
+                    <div class="col-md-24">
+                        <div class="content">
+                            <p>
+                                This calculator will show you the best return
+                                for a blackjack hand. Select the rules and
+                                cards, then click the Calculate button.
+                            </p>
+
+                            <link
+                                content="text/css"
+                                href="blackjack-calculator.css"
+                                rel="stylesheet"
+                                type="text/css"
+                            />
+
+                            <script
+                                type="text/javascript"
+                                src="jquery.js"
+                            ></script>
+                            <script
+                                type="text/javascript"
+                                src="blackjack-calculator.js"
+                            ></script>
+                            <div
+                                class="box-content has-data overflow"
+                                id="rules"
+                            >
+                                <div
+                                    class="box-content has-data overflow"
+                                    id="rules"
+                                >
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    Shoe Composition:<br />
+                                                    &nbsp;
+                                                    <p
+                                                        style="
+                                                            text-align: center;
+                                                        "
+                                                    >
+                                                        <select
+                                                            id="decks"
+                                                            onchange="PrefillShoe();"
+                                                        >
+                                                            <option value="1">
+                                                                1 deck
+                                                            </option>
+                                                            <option value="2">
+                                                                2 decks
+                                                            </option>
+                                                            <option value="3">
+                                                                3 decks
+                                                            </option>
+                                                            <option value="4">
+                                                                4 decks
+                                                            </option>
+                                                            <option value="5">
+                                                                5 decks
+                                                            </option>
+                                                            <option value="6">
+                                                                6 decks
+                                                            </option>
+                                                            <option value="7">
+                                                                7 decks
+                                                            </option>
+                                                            <option
+                                                                selected="selected"
+                                                                value="8"
+                                                            >
+                                                                8 decks
+                                                            </option>
+                                                        </select>
+                                                    </p>
+                                                </td>
+                                                <td>
+                                                    <table>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    2s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    3s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    4s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    5s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    6s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    7s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    8s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    9s
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    Tens
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    Aces
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty2"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty3"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty4"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty5"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty6"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty7"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty8"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qty9"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qtyT"
+                                                                        maxlength="3"
+                                                                        onchange="ClearOutput();"
+                                                                        size="3"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="128"
+                                                                    />
+                                                                </td>
+                                                                <td
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    <input
+                                                                        id="qtyA"
+                                                                        maxlength="2"
+                                                                        onchange="ClearOutput();"
+                                                                        size="2"
+                                                                        style="
+                                                                            text-align: center;
+                                                                        "
+                                                                        value="32"
+                                                                    />
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td
+                                                                    colspan="10"
+                                                                    style="
+                                                                        text-align: center;
+                                                                    "
+                                                                >
+                                                                    this is the
+                                                                    shoe
+                                                                    composition
+                                                                    <select
+                                                                        id="shoetype"
+                                                                        onchange="ClearOutput();"
+                                                                    >
+                                                                        <option
+                                                                            selected="selected"
+                                                                            value="0"
+                                                                        >
+                                                                            before
+                                                                        </option>
+                                                                        <option
+                                                                            value="1"
+                                                                        >
+                                                                            after
+                                                                        </option>
+                                                                    </select>
+                                                                    the hand was
+                                                                    dealt
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Blackjack pays:</td>
+                                                <td>
+                                                    <select
+                                                        id="bjpays"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option
+                                                            selected="selected"
+                                                            value="1.5"
+                                                        >
+                                                            3 to 2
+                                                        </option>
+                                                        <option value="1.4">
+                                                            7 to 5
+                                                        </option>
+                                                        <option value="1.2">
+                                                            6 to 5
+                                                        </option>
+                                                        <option value="1">
+                                                            1 to 1
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Hole card:</td>
+                                                <td>
+                                                    <select
+                                                        id="peek"
+                                                        onchange="UpdateDealer();"
+                                                    >
+                                                        <option
+                                                            selected="selected"
+                                                            value="1"
+                                                        >
+                                                            dealer peeks for
+                                                            blackjack (US)
+                                                        </option>
+                                                        <option value="0">
+                                                            dealer does not peek
+                                                            for blackjack (ENHC)
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Soft 17:</td>
+                                                <td>
+                                                    <select
+                                                        id="hitsoft17"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option value="0">
+                                                            dealer stands
+                                                        </option>
+                                                        <option
+                                                            selected="selected"
+                                                            value="1"
+                                                        >
+                                                            dealer hits
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Double down:</td>
+                                                <td>
+                                                    <select
+                                                        id="dbl"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option
+                                                            selected="selected"
+                                                            value="0"
+                                                        >
+                                                            any two cards
+                                                        </option>
+                                                        <option value="1">
+                                                            9, 10, or 11 only
+                                                        </option>
+                                                        <option value="2">
+                                                            10 or 11 only
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Split 2s through 10s:</td>
+                                                <td>
+                                                    <select
+                                                        id="splitX"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option value="0">
+                                                            not allowed
+                                                        </option>
+                                                        <option value="1">
+                                                            a maximum of 1 time
+                                                            to make 2 hands
+                                                        </option>
+                                                        <option value="2">
+                                                            a maximum of 2 times
+                                                            to make 3 hands
+                                                        </option>
+                                                        <option
+                                                            selected="selected"
+                                                            value="3"
+                                                        >
+                                                            a maximum of 3 times
+                                                            to make 4 hands
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Split aces:</td>
+                                                <td>
+                                                    <select
+                                                        id="splitA"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option value="0">
+                                                            not allowed
+                                                        </option>
+                                                        <option
+                                                            selected="selected"
+                                                            value="1"
+                                                        >
+                                                            a maximum of 1 time
+                                                            to make 2 hands
+                                                        </option>
+                                                        <option value="2">
+                                                            a maximum of 2 times
+                                                            to make 3 hands
+                                                        </option>
+                                                        <option value="3">
+                                                            a maximum of 3 times
+                                                            to make 4 hands
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Draw to split aces:</td>
+                                                <td>
+                                                    <select
+                                                        id="hsa"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option
+                                                            selected="selected"
+                                                            value="0"
+                                                        >
+                                                            not allowed
+                                                        </option>
+                                                        <option value="1">
+                                                            allowed
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Double after split:</td>
+                                                <td>
+                                                    <select
+                                                        id="das"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option value="0">
+                                                            not allowed
+                                                        </option>
+                                                        <option
+                                                            selected="selected"
+                                                            value="1"
+                                                        >
+                                                            allowed
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Surrender:</td>
+                                                <td>
+                                                    <select
+                                                        id="surr"
+                                                        onchange="ClearOutput();"
+                                                    >
+                                                        <option value="0">
+                                                            not allowed
+                                                        </option>
+                                                        <option
+                                                            selected="selected"
+                                                            value="1"
+                                                        >
+                                                            allowed against any
+                                                            card
+                                                        </option>
+                                                        <option value="2">
+                                                            allowed against any
+                                                            card except an Ace
+                                                        </option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                &nbsp;
+
+                                <div class="hand-calculator" id="calc">
+                                    <div
+                                        class="dealer2"
+                                        onclick="SetDealerCard('2');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer3"
+                                        onclick="SetDealerCard('3');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer4"
+                                        onclick="SetDealerCard('4');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer5"
+                                        onclick="SetDealerCard('5');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer6"
+                                        onclick="SetDealerCard('6');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer7"
+                                        onclick="SetDealerCard('7');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer8"
+                                        onclick="SetDealerCard('8');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealer9"
+                                        onclick="SetDealerCard('9');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealerT"
+                                        onclick="SetDealerCard('T');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealerJ"
+                                        onclick="SetDealerCard('J');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealerQ"
+                                        onclick="SetDealerCard('Q');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealerK"
+                                        onclick="SetDealerCard('K');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="dealerA"
+                                        onclick="SetDealerCard('A');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player2"
+                                        onclick="AddPlayerCard('2');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player3"
+                                        onclick="AddPlayerCard('3');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player4"
+                                        onclick="AddPlayerCard('4');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player5"
+                                        onclick="AddPlayerCard('5');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player6"
+                                        onclick="AddPlayerCard('6');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player7"
+                                        onclick="AddPlayerCard('7');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player8"
+                                        onclick="AddPlayerCard('8');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="player9"
+                                        onclick="AddPlayerCard('9');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="playerT"
+                                        onclick="AddPlayerCard('T');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="playerJ"
+                                        onclick="AddPlayerCard('J');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="playerQ"
+                                        onclick="AddPlayerCard('Q');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="playerK"
+                                        onclick="AddPlayerCard('K');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="playerA"
+                                        onclick="AddPlayerCard('A');"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div
+                                        class="card back"
+                                        id="dealercard1"
+                                        onclick="ClearDealerCard();"
+                                    >
+                                        &nbsp;
+                                    </div>
+
+                                    <div class="card back" id="dealercard2">
+                                        &nbsp;
+                                    </div>
+
+                                    <div id="playerhand">&nbsp;</div>
+
+                                    <div id="playerdesc">&nbsp;</div>
+                                    <button
+                                        id="btn_calc"
+                                        onclick="Calculate();"
+                                    >
+                                        Calculate</button
+                                    ><button id="btn_clear" onclick="Reset();">
+                                        Clear
+                                    </button>
+
+                                    <div id="busy">
+                                        Calculating, please wait...
+                                    </div>
+
+                                    <div id="output">&nbsp;</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>evaluate_hand · Pyodide (module)</title>
+
+<input id="cards" value="10,11,5" />
+<button id="run">Run</button>
+<pre id="out">…</pre>
+
+<label for="dealer-card">Dealer Card:</label>
+<input id="dealer-card" value="8" /><br />
+
+<label for="player-cards">Player Cards:</label>
+<input id="player-cards" value="5,10" /><br />
+<lable for="decks">Number of decks</lable>
+<input id="decks" value="1" /><br />
+<button id="run-test">Run</button>
+<pre id="test-out"></pre>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+<script src="index.js"></script>
+<!--
+ <script>
+        document.getElementById("run-test").onclick = async () => {
+            console.log("heah");
+            const out = document.getElementById("test-out");
+            out.textContent = "Test Running..";
+            try {
+                const py = await pyReady;
+                const player_cards = document
+                .getElementById("player-cards")
+                .value.split(",")
+                .map((s) => parseInt(s.trim(), 10))
+                .filter((n) => !isNaN(n));
+                const code = `
+                from app import evaluate_hand
+                evaluate_hand(${JSON.stringify(cards)})
+                `;
+                const result = await py.runPythonAsync(code);
+                out.textContent = String(result);
+            } catch (e) {
+                out.textContent = "Error: " + (e?.message || e);
+            }
+        };
+    </script>
+    -->

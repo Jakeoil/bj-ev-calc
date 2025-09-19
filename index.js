@@ -121,7 +121,6 @@ function submitCalcOld(opts) {
 // Assumes you already created pyReady = (async () => { ... return py; })();
 
 function submitCalc(opts) {
-    console.log("inside submitCalc", opts, JSON.stringify(opts));
     const { data, success, error, timeout = 30000 } = opts || {};
     let timer;
     console.log(success, error, timeout);
@@ -143,8 +142,6 @@ perfect_mover_wrapper(params)
     `;
 
             const result = await py.runPythonAsync(code);
-            console.log("result!", result);
-            console.log(result.toJs());
             return result;
         } finally {
             // Clean up the Proxy
@@ -163,8 +160,6 @@ perfect_mover_wrapper(params)
         p.then(
             (res) => {
                 clearTimeout(timer);
-                console.log("success", success);
-                console.log("res=", res);
                 success && success(res); // only the data
                 resolve(res);
             },

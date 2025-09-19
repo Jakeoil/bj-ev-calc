@@ -1,22 +1,30 @@
+####
+# This module contains utilities and wrapper functions for dealing with 
+# best_move.perfect_mover_cache
+
 from utils import DECK
 import json
 import best_move
 from best_move import perfect_mover_cache
 
-# app.py
+# Test routine to ensure that python is functioning
 def evaluate_hand(cards):
     # your real logic here
     return sum(cards)
 
+####
+# Routine called by js function to pass data when calculate is pressed from the web page
+# data is a converted js object. A dict with entries "a" through "v"
 def perfect_mover_wrapper(data):
     print("Successful call with ", data)
 
-    # data.u: dealer card single AT character, A
+    # data.u: dealer card single AT character, 
     dealer_card = data["u"]
     print("dealer_card: ",dealer_card)
     dealers_up_card = 11 if dealer_card == "A" else 10 if dealer_card == "T" else int(dealer_card)
     print("dealers_up_card: ",dealers_up_card)
-    # v: player. 45,
+    
+    # v: player. string representing player cards in 2356789TA 
     cards = data["v"]
     print("cards", cards)
 
@@ -25,26 +33,28 @@ def perfect_mover_wrapper(data):
        map(lambda c: 11 if c == "A" else 10 if c == "T" else int(c), list(cards))
     )
     print("player_cards", player_cards)
-    # data:k: shoetype --now check before 0 or after 1 (k)
-    # perfect_mover removes dealer and player cards always.
-    # so if shoe type is after, add these cards.
-    shoetype = data["k"]
 
+    # data:k: shoetype --now check before 0 or after 1 (k)
+    # perfect_mover_cache removes dealer and player cards given to it.
+    # it is expecting the deck before
+    # so if shoe type is after, the dealer and player cards will be added.
+    shoetype = data["k"]
 
     # data.a..j counts of each rank 2..11 (11 = Ace)
     keys  = list("abcdefghij")
     ranks = [2,3,4,5,6,7,8,9,10,11]
     counts = []
     deck = []
-    
+
+    # Before unpacking the deck,     
     # add cards if shoe type is after (1)
     if shoetype == 1:
         #
         keys[dealers_up_card] += 1
         for card in player_cards:
             keys[card] += 1
-        
 
+    # Perfect mover wants a sorted deck    
     for k, rank in zip(keys, ranks):
         if k in data:                         # key present
             count = int(float(data[k]))       # coerce "1.5" → 1 if it slipped in
@@ -59,7 +69,7 @@ def perfect_mover_wrapper(data):
     shoe = deck  
     deck = tuple(deck)  # make immutable if you prefer a tuple
 
-    print(deck[:])    # first 40 cards
+    print(deck[:40])    # first 40 cards
     print(len(deck))    # total cards    
     
     all_profits = best_move.perfect_mover_cache(
@@ -68,9 +78,6 @@ def perfect_mover_wrapper(data):
         cards_not_seen=shoe,
         return_all_profits=True,
         print_profits=True)
-    print("all_profits:",all_profits)
-    for value in all_profits:
-        print("value",value);
     
     # Build a table
     table = {}

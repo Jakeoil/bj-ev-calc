@@ -337,17 +337,7 @@ function Calculate() {
     document.getElementById("busy").style.display = "block";
     document.getElementById("btn_calc").style.display = "none";
     document.getElementById("btn_clear").style.display = "none";
-    console.log(
-        JSON.stringify({
-            async: true,
-            data: params,
-            dataType: "json",
-            error: AjaxError,
-            success: FinishCalc,
-            timeout: 30000,
-            type: "GET",
-        })
-    );
+
     submitCalc({
         async: true,
         data: params,
@@ -357,8 +347,8 @@ function Calculate() {
         timeout: 30000,
         type: "GET",
     });
-    console.log("finished submitCalc");
-    /*
+
+    /* old ajax call
     $.ajax
     (
         "/calculators-js/blackjack/calculate/",
