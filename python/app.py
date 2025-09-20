@@ -71,11 +71,58 @@ def perfect_mover_wrapper(data):
 
     print(deck[:40])    # first 40 cards
     print(len(deck))    # total cards    
+
+    # l: bjpays 1.5 1.4 1.2 1.0 3-2 7-5 6-5 5-5
+    # perfect_mover does not have this option.
+
+    # m: peek,  1=peek
+    peek = data["m"]
+    print ("peek", peek);
+    peek_for_bj = peek == "1";
+    print ("peek_for_bj", peek_for_bj);
+    dealer_peeks_for_blackjack = peek_for_bj
+
+    # n: hitsoft17, 0=stands 1=hits*
+    hitsoft17 = data["n"]
+    print ("hitsoft17",hitsoft17)
+    stand_soft_17 = hitsoft17 == 0;
+
+
+    # o: dbl,   0*,1,2
+    # any_two_card, 9,10,11, 10,11
+    # no doubles options
+
+    # p: splitX,0,1,2,3*
+    #    splits=0
+    splits = data["p"];
+    print("splits", splits)
+    splits_py = int(splits);
+    print("splits_py", splits_py)
+    # q: splitA,0,1*,2,3
+    # unsupported
+
+    # r: hsa,   0*,1. Hit split aces?
+    hsa = data["r"]
+    print ("hsa", hsa);
+    
+
+    # s: das,   0,1*
+    das = data["s"]
+    print ("das", das)
+    das_allowed = das == "1";
+    # t: surr,  0,1*,2
+    surrender_allowed=True;
+
+
     
     all_profits = best_move.perfect_mover_cache(
         player_cards,
         dealers_up_card,
         cards_not_seen=shoe,
+        max_splits=splits_py,
+        dealer_peeks_for_blackjack=dealer_peeks_for_blackjack,
+        das=das_allowed,
+        dealer_stands_soft_17=stand_soft_17,
         return_all_profits=True,
         print_profits=True)
     
